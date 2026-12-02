@@ -1,0 +1,13 @@
+kubectl get nodes
+kubectl cluster-info
+kubectl get nodes -o wide
+kubectl get namespaces
+kubectl get pods -A
+kubectl get pods -n kube-system
+kubectl describe pod <pod-name> -n kube-system
+kubectl get deployments
+kubectl get replicasets
+kubectl delete pod <pod-name>
+kubectl get services
+kubectl port-forward service/nginx-service 8080:80
+kubectl get events --sort-by=.metadata.creationTimestamp
