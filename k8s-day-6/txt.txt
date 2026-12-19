@@ -1,0 +1,21 @@
+id
+Setting	Purpose
+runAsNonRoot	Prevents running as root
+runAsUser	Sets the process UID
+runAsGroup	Sets the process GID
+fsGroup	Controls group ownership/access for supported mounted volumes
+allowPrivilegeEscalation	Prevents processes from gaining more privileges
+readOnlyRootFilesystem	Makes the container root filesystem read-only
+capabilities.drop	Removes unnecessary Linux capabilities
+seccompProfile	Restricts system calls
+
+kubectl exec -n secure-lab insecure-app -- id
+kubectl exec -n secure-lab insecure-app -- touch /root/testfile
+
+Pod Security Admission (PSA)
+Kubernetes includes Pod Security Admission to enforce these standards at the namespace level.
+ 
+kubectl label namespace restricted-lab \
+  pod-security.kubernetes.io/enforce=restricted \
+  pod-security.kubernetes.io/warn=restricted \
+  pod-security.kubernetes.io/audit=restricted

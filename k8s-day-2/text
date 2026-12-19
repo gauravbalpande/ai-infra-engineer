@@ -1,0 +1,10 @@
+CrashLoopBackOff is NOT a Pod phase.
+
+It is a container waiting reason that commonly appears in the Pod's status when Kubernetes repeatedly attempts to restart a failing container.
+
+kubectl logs init-demo -c initialization
+kubectl scale deployment nginx-deployment --replicas=5
+kubectl rollout status deployment/nginx-deployment
+kubectl rollout history deployment/nginx-deployment
+kubectl rollout undo deployment/nginx-deployment
+kubectl logs crash-demo --previous

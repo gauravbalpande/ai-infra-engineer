@@ -1,0 +1,12 @@
+kubectl logs -n kube-system deployment/coredns
+kubectl create namespace networking-lab
+kubectl get endpoints backend-service -n networking-lab
+kubectl exec -it network-debug -n networking-lab -- sh
+nslookup backend-service
+wget -qO- http://backend-service.networking-lab.svc.cluster.local
+kubectl edit svc backend-service -n networking-lab
+kubectl describe svc backend-service -n networking-lab
+minikube service frontend-service -n networking-lab --url
+kubectl describe svc backend-service -n networking-lab
+kubectl get pods -n networking-lab --show-labels
+kubectl get endpointslices -n networking-lab

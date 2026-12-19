@@ -1,0 +1,38 @@
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: secure-app
+  # namespace: secure-lab
+  namespace: restricted-lab
+spec:
+  automountServiceAccountToken: false
+
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    fsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+
+  containers:
+    - name: app
+      image: busybox:1.36
+      command: ["sh", "-c", "id; touch /tmp/works; sleep 3600"]
+
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        privileged: false
+        capabilities:
+          drop:
+            - ALL
+
+      volumeMounts:
+        - name: tmp-storage
+          mountPath: /tmp
+
+  volumes:
+    - name: tmp-storage
+      emptyDir: {}

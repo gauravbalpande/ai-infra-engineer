@@ -1,0 +1,5 @@
+kubectl exec -n security-lab config-demo -- printenv APP_ENV
+kubectl exec -n security-lab config-demo -- printenv DATABASE_HOST
+kubectl auth can-i get pods \
+  --as=system:serviceaccount:security-lab:app-reader \
+  -n security-lab

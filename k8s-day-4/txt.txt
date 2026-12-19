@@ -1,0 +1,8 @@
+kubectl exec volume-demo -c reader -- cat /data/message.txt
+kubectl get nodes
+kubectl get storageclass
+kubectl get pv
+kubectl get pvc -A
+kubectl describe pod -n storage-lab -l app=postgres
+kubectl exec -it deployment/postgres -n storage-lab -- \
+  psql -U admin -d company
